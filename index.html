@@ -86,7 +86,8 @@ header.scrolled{background:#071a2c; box-shadow:0 4px 24px rgba(0,0,0,.18);}
 /* About */
 .about{display:grid; grid-template-columns:.95fr 1.05fr; gap:90px; align-items:center;}
 .about-img{position:relative;}
-.about-img img{width:100%; height:560px; object-fit:cover; border-radius:4px;}
+.about-photo{overflow:hidden; border-radius:4px;}
+.about-img img{width:100%; height:560px; object-fit:cover; display:block; transform:scale(1.18); transform-origin:50% 100%;}
 .about-badge{position:absolute; right:-20px; bottom:30px; background:var(--navy); color:#fff; border-radius:3px; border-left:4px solid var(--teal); padding:20px 26px;}
 .about-badge b{display:block; font-size:34px; font-weight:800; line-height:1; color:#8fe7da;}
 .about-badge span{font-size:13.5px; color:#b9cbd8;}
@@ -287,7 +288,7 @@ header{background:#071a2c;}
 <section id="nosotros">
 <div class="container about">
 <div class="about-img reveal">
-<img src="https://static.wixstatic.com/media/7ecf4c_1e1dfd222db5496ba183e80c4a8baf23~mv2.jpg" alt="Equipo técnico en planta">
+<div class="about-photo"><img src="https://static.wixstatic.com/media/7ecf4c_1e1dfd222db5496ba183e80c4a8baf23~mv2.jpg" alt="Equipo técnico en planta"></div>
 <div class="about-badge"><b>+10 años</b><span>de experiencia en proyectos industriales</span></div>
 </div>
 <div class="reveal d1">
