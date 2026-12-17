@@ -256,6 +256,23 @@ header{background:#071a2c;}
 @media (max-width: 560px){
 .ptiles, .inds{grid-template-columns:1fr;}
 }
+/*micro*/
+/* Micro-interacciones sobrias */
+.nav-ind{position:absolute; bottom:-8px; left:0; height:2px; width:0; background:#8fe7da; opacity:0; border-radius:2px; pointer-events:none; transition:transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s;}
+.js img.fade{opacity:0;}
+.js img.fade.ld{opacity:1; transition:opacity .6s ease;}
+@media (min-width: 961px){ .nav-links{position:relative;} }
+@media (max-width: 960px){
+.nav-ind{display:none;}
+.nav-links{transform:none !important; visibility:hidden; clip-path:circle(0px at calc(100% - 38px) -47px); transition:clip-path .5s cubic-bezier(.2,.8,.2,1), visibility 0s linear .5s !important;}
+.nav-links.open{visibility:visible; clip-path:circle(1100px at calc(100% - 38px) -47px); transition:clip-path .55s cubic-bezier(.2,.8,.2,1), visibility 0s !important;}
+.nav-links a{opacity:0; transform:translateY(-8px); transition:opacity .3s ease, transform .3s ease;}
+.nav-links.open a{opacity:1; transform:none;}
+.nav-links.open a:nth-child(1){transition-delay:.12s;} .nav-links.open a:nth-child(2){transition-delay:.17s;} .nav-links.open a:nth-child(3){transition-delay:.22s;} .nav-links.open a:nth-child(4){transition-delay:.27s;} .nav-links.open a:nth-child(5){transition-delay:.32s;} .nav-links.open a:nth-child(6){transition-delay:.37s;}
+}
+@media (prefers-reduced-motion: reduce){
+.nav-ind,.nav-links,.nav-links a,.js img.fade.ld,.pill{transition:none !important;}
+}
 </style>
 <!--seo-->
 <link rel="canonical" href="https://www.pretec.cl/index-en.html">
@@ -594,9 +611,7 @@ header{background:#071a2c;}
 var hdr = document.getElementById('top');
 function onScroll(){ hdr.classList.toggle('scrolled', window.scrollY > 40); }
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-document.getElementById('menuToggle').addEventListener('click', function(){
-document.getElementById('navLinks').classList.toggle('open');
-});
+document.getElementById('menuToggle').addEventListener('click', function(){ document.getElementById('navLinks').classList.toggle('open'); });
 document.querySelectorAll('.nav-links a').forEach(function(a){
 a.addEventListener('click', function(){ document.getElementById('navLinks').classList.remove('open'); });
 });
@@ -612,6 +627,31 @@ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'
 
 <script>
 document.getElementById('langSwitch').addEventListener('click',function(){ this.href=this.getAttribute('href').split('#')[0]+location.hash; });
+</script>
+<script>/*micro*/
+(function(){
+var t = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+if(t && n){
+t.setAttribute('aria-expanded','false'); t.setAttribute('aria-controls','navLinks');
+t.addEventListener('click', function(){
+var o = n.classList.contains('open'); t.innerHTML = o ? '&#10005;' : '&#9776;'; t.setAttribute('aria-expanded', o ? 'true' : 'false');
+});
+n.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ t.innerHTML = '&#9776;'; t.setAttribute('aria-expanded','false'); }); });
+var ind = document.createElement('span'); ind.className = 'nav-ind'; n.appendChild(ind);
+function mv(a){ if(!a || window.innerWidth <= 960) return; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = 'translateX(' + a.offsetLeft + 'px)'; ind.style.opacity = '1'; }
+n.querySelectorAll('a:not(.lang)').forEach(function(a){
+a.addEventListener('mouseenter', function(){ mv(a); });
+a.addEventListener('focus', function(){ mv(a); });
+});
+n.addEventListener('mouseleave', function(){ ind.style.opacity = '0'; });
+}
+document.querySelectorAll('img[loading="lazy"]').forEach(function(im){
+if(im.complete || im.closest('.logo-box')) return;
+im.classList.add('fade');
+var d = function(){ im.classList.add('ld'); };
+im.addEventListener('load', d); im.addEventListener('error', d);
+});
+})();
 </script>
 </body>
 </html>
