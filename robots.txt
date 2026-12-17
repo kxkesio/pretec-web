@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gracias.html
+Disallow: /gracias-en.html
+
+Sitemap: https://www.pretec.cl/sitemap.xml
